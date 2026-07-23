@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRESETS</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Modern reset & dark dark-mode background matching reference */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #090a10;
+            color: #d1d5db;
+            overflow-x: hidden;
+        }
+
+        /* Hero card container with subtle dark border and glass effect */
+        .home {
+            background: rgba(16, 20, 36, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            padding: 3rem 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            text-align: left;
+            max-width: 540px;
+            width: 90%;
+            margin: 20px;
+            
+            /* Entrance Animation */
+            animation: cardAppear 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Pill badge styling */
+        .badge {
+            display: inline-block;
+            background: rgba(122, 82, 244, 0.15);
+            color: #8b5cf6;
+            border: 1px solid rgba(122, 82, 244, 0.3);
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            
+            opacity: 0;
+            animation: slideDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+        }
+
+        /* Crisp bold main title */
+        h1 {
+            margin: 0 0 1.5rem 0;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            
+            /* Title Entrance Animation */
+            opacity: 0;
+            animation: slideDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+        }
+
+        h1 .dot {
+            color: #7a52f4;
+        }
+
+        /* Info box matching dark aesthetic */
+        .info-box {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 2px solid #7a52f4;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin: 1.8rem 0;
+            
+            /* Info Box Entrance Animation */
+            opacity: 0;
+            animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+        }
+
+        .info-box p {
+            margin: 0;
+            line-height: 1.6;
+            color: #8e97b7;
+            font-size: 1rem;
+        }
+
+        .info-box strong {
+            display: block;
+            color: #e2e8f0;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .info-box span.highlight {
+            color: #a78bfa;
+            font-style: italic;
+        }
+
+        /* Animated button container */
+        .btn-wrapper {
+            display: inline-block;
+            margin-top: 0.5rem;
+            opacity: 0;
+            animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+        }
+
+        /* Violet/Purple primary button matching reference */
+        .btn-collection {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #7a52f4;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 0.9rem 1.8rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(122, 82, 244, 0.35);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-transform: uppercase;
+            
+            /* Subtle breathing pulse animation */
+            animation: pulseGlow 3s infinite ease-in-out 1.3s;
+        }
+
+        .btn-collection:hover {
+            background: #6c3ce9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(122, 82, 244, 0.6);
+        }
+
+        .btn-collection:active {
+            transform: translateY(0);
+        }
+
+        /* --- ANIMATION KEYFRAMES --- */
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 4px 20px rgba(122, 82, 244, 0.35);
+            }
+            50% {
+                box-shadow: 0 6px 28px rgba(122, 82, 244, 0.65);
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            .home, h1, .info-box, .btn-wrapper, .btn-collection, .badge {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="home">
+        <span class="badge">Photo Presets</span>
+
+        <h1>MJ's Presets<span class="dot">.</span></h1>
+
+        <div class="info-box">
+            <strong>EXPLORE PRESETS & CHOOSE THE BEST FOR YOUR SNAP</strong>
+            <p>
+                This website contains custom presets to edit your photos in just a few seconds. 
+                Select the preset you like, <span class="highlight">send the code in my Instagram DM</span>, and I will send over the preset file!
+            </p>
+        </div>
+
+        <a href="gallery.html" class="btn-wrapper">
+            <button class="btn-collection">
+                View Collection &rarr;
+            </button>
+        </a>
+    </div>
+
+</body>
+</html>
