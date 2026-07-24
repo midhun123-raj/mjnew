@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Preset Collection</title>
-    <link rel="stylesheet" href="style.css">
     <style>
         /* Modern reset & deep dark purple page background */
         body {
@@ -19,6 +18,54 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* --- CUSTOM CURSOR STYLING --- */
+        body, button, a, input, select {
+            cursor: none !important;
+        }
+
+        .custom-cursor {
+            width: 12px;
+            height: 12px;
+            background: #a855f7;
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.05s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
+            box-shadow: 0 0 12px #a855f7, 0 0 20px #a855f7;
+        }
+
+        .cursor-follower {
+            width: 36px;
+            height: 36px;
+            border: 2px solid rgba(168, 85, 247, 0.5);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s ease-out;
+        }
+
+        .cursor-hover .custom-cursor {
+            width: 20px;
+            height: 20px;
+            background: #ec4899;
+            box-shadow: 0 0 15px #ec4899;
+        }
+
+        .cursor-hover .cursor-follower {
+            width: 50px;
+            height: 50px;
+            border-color: rgba(236, 72, 153, 0.6);
         }
 
         /* DARK CONTAINER */
@@ -33,6 +80,7 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
             backdrop-filter: blur(16px);
             box-sizing: border-box;
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
 
         /* Top header section styling */
@@ -40,7 +88,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             flex-wrap: wrap;
             gap: 1rem;
         }
@@ -62,6 +110,7 @@
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            flex-wrap: wrap;
         }
 
         /* Header Buttons Base Style */
@@ -89,6 +138,55 @@
             box-shadow: 0 4px 15px rgba(168, 85, 247, 0.2);
         }
 
+        /* Active state for Liked Filter button */
+        .btn-nav.active-filter {
+            background: rgba(236, 72, 153, 0.25) !important;
+            border-color: #ec4899 !important;
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+        }
+
+        /* --- SEARCH & FILTER BAR STYLING --- */
+        .toolbar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(33, 19, 56, 0.6);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 10px;
+            padding: 0.65rem 1rem;
+            color: #ffffff;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.25s ease, background 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #a855f7;
+        }
+
+        .filter-select {
+            background: rgba(33, 19, 56, 0.6);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 10px;
+            padding: 0.65rem 1rem;
+            color: #ffffff;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .filter-select option {
+            background: #160d26;
+            color: #ffffff;
+        }
+
         /* --- HORIZONTAL SCROLLING GALLERY LAYOUT --- */
         .gallery {
             display: flex;
@@ -101,7 +199,6 @@
             scroll-behavior: smooth;
         }
 
-        /* Custom Dark Purple Scrollbar */
         .gallery::-webkit-scrollbar {
             height: 8px;
         }
@@ -132,6 +229,7 @@
             flex-direction: column;
             transition: all 0.3s ease;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            position: relative;
         }
 
         .photo-card:hover {
@@ -140,7 +238,32 @@
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(168, 85, 247, 0.3);
         }
 
-        /* Image styling */
+        /* Favorite Heart Icon */
+        .fav-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(9, 3, 20, 0.6);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            color: #ffffff;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+
+        .fav-btn.active {
+            color: #ec4899;
+            border-color: #ec4899;
+            background: rgba(236, 72, 153, 0.2);
+        }
+
         .photo-card img {
             width: 100%;
             height: 200px;
@@ -148,7 +271,6 @@
             border-bottom: 1px solid rgba(168, 85, 247, 0.2);
         }
 
-        /* Card Content */
         .card-body {
             padding: 1.2rem;
             display: flex;
@@ -171,7 +293,6 @@
             flex-grow: 1;
         }
 
-        /* Vibrant Purple Download Button */
         .btn-download {
             display: inline-flex;
             align-items: center;
@@ -316,7 +437,87 @@
             background: #8b5cf6;
         }
 
-        /* Accessibility reduced motion support */
+        /* --- TOAST NOTIFICATION STYLING --- */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(28, 14, 48, 0.95);
+            border: 1px solid #a855f7;
+            color: #ffffff;
+            padding: 0.8rem 1.4rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- LIGHT THEME OVERRIDES --- */
+        body.light-theme {
+            background: #f3e8ff;
+            color: #1e1035;
+        }
+
+        body.light-theme .container {
+            background: rgba(255, 255, 255, 0.85);
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: 0 20px 50px rgba(120, 53, 15, 0.1);
+        }
+
+        body.light-theme h1 {
+            color: #160d26;
+        }
+
+        body.light-theme .search-input,
+        body.light-theme .filter-select {
+            background: rgba(255, 255, 255, 0.9);
+            color: #160d26;
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+
+        body.light-theme .filter-select option {
+            background: #ffffff;
+            color: #160d26;
+        }
+
+        body.light-theme .photo-card {
+            background: #ffffff;
+            border-color: rgba(168, 85, 247, 0.2);
+        }
+
+        body.light-theme .photo-card h3 {
+            color: #160d26;
+        }
+
+        body.light-theme .photo-card p {
+            color: #581c87;
+        }
+
+        body.light-theme .btn-nav {
+            background: rgba(168, 85, 247, 0.1);
+            color: #581c87;
+        }
+
+        body.light-theme .modal-card {
+            background: #ffffff;
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        body.light-theme .modal-title,
+        body.light-theme .contact-info {
+            color: #160d26;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .photo-card, .btn-nav, .btn-download, .modal-overlay, .modal-card {
                 transition: none !important;
@@ -327,86 +528,44 @@
 </head>
 <body>
 
+<!-- Custom Pointer Elements -->
+<div class="custom-cursor" id="cursor"></div>
+<div class="cursor-follower" id="follower"></div>
+
 <div class="container">
 
     <div class="header-section">
         <h1>Preset Gallery<span class="dot">.</span></h1>
         
-        <!-- Header Actions on the Right -->
         <div class="header-actions">
-            <a href="index.html" class="btn-nav">
-                &larr; Home
-            </a>
-            <button class="btn-nav" id="openContactModal">
-                &#9993; Contact
+            <!-- Liked Presets Filter Button -->
+            <button class="btn-nav" id="showLikedBtn" onclick="toggleLikedFilter()">
+                <span style="color: #ec4899;">&#9829;</span> Liked (<span id="likedCount">0</span>)
             </button>
+            
+            <!-- Theme Toggle Button -->
+            <button class="btn-nav" id="themeToggleBtn" onclick="toggleTheme()">
+                &#9728; Theme
+            </button>
+
+            <a href="index.html" class="btn-nav">&larr; Home</a>
+            <button class="btn-nav" id="openContactModal">&#9993; Contact</button>
         </div>
     </div>
 
-    <!-- Horizontal Scrollable Container -->
-    <div class="gallery">
-
-        <!-- Photo 1 -->
-        <div class="photo-card">
-            <img src="photos/pic1.jpeg" alt="Sunset Beach Preset">
-            <div class="card-body">
-                <h3>Sunset Beach</h3>
-                <p>This photo was taken at Kovalam Beach during sunset.</p>
-                <a href="photos/pic1.jpeg" download class="btn-download">
-                    &darr; View Preset
-                </a>
-            </div>
-        </div>
-
-        <!-- Photo 2 -->
-        <div class="photo-card">
-            <img src="photos/WhatsApp Image 2026-07-23 at 7.40.12 PM.jpeg" alt="Mountain View Preset">
-            <div class="card-body">
-                <h3>Mountain View</h3>
-                <p>A beautiful mountain view during my trip.</p>
-                <a href="photos/WhatsApp Image 2026-07-23 at 7.40.12 PM.jpeg" download class="btn-download">
-                    &darr; View Preset
-                </a>
-            </div>
-        </div>
-
-        <!-- Photo 3 -->
-        <div class="photo-card">
-            <img src="photos/WhatsApp Image 2026-07-23 at 7.40.13 PM (1).jpeg" alt="Waterfall Preset">
-            <div class="card-body">
-                <h3>Waterfall</h3>
-                <p>A peaceful waterfall surrounded by nature.</p>
-                <a href="photos/WhatsApp Image 2026-07-23 at 7.40.13 PM (1).jpeg" download class="btn-download">
-                    &darr; View Preset
-                </a>
-            </div>
-        </div>
-
-        <!-- Photo 4 -->
-        <div class="photo-card">
-            <img src="photos/WhatsApp Image 2026-07-23 at 7.40.13 PM.jpeg" alt="Forest Trail Preset">
-            <div class="card-body">
-                <h3>Forest Trail</h3>
-                <p>A scenic forest trail full of greenery.</p>
-                <a href="photos/WhatsApp Image 2026-07-23 at 7.40.13 PM.jpeg" download class="btn-download">
-                    &darr; View Preset
-                </a>
-            </div>
-        </div>
-
-        <!-- Photo 5 -->
-        <div class="photo-card">
-            <img src="photos/Screenshot 2026-07-23 234732.png" alt="Forest Trail Preset">
-            <div class="card-body">
-                <h3>Forest Trail</h3>
-                <p>A scenic forest trail full of greenery.</p>
-                <a href="photos/WhatsApp Image 2026-07-23 at 7.40.13 PM.jpeg" download class="btn-download">
-                    &darr; View Preset
-                </a>
-            </div>
-        </div>
-
+    <!-- Search & Category Filters -->
+    <div class="toolbar">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search presets..." onkeyup="filterPresets()">
+        <select id="categoryFilter" class="filter-select" onchange="filterPresets()">
+            <option value="all">All Categories</option>
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+            <option value="vintage">Vintage</option>
+        </select>
     </div>
+
+    <!-- Gallery Container -->
+    <div class="gallery" id="galleryContainer"></div>
 
 </div>
 
@@ -417,7 +576,6 @@
         <h2 class="modal-title">Get in Touch</h2>
         <p class="modal-subtitle">Feel free to reach out via phone or Instagram!</p>
 
-        <!-- Phone Number Item -->
         <div class="contact-item">
             <div class="contact-info">
                 <span>&#128222;</span>
@@ -426,56 +584,152 @@
             <button class="contact-btn" onclick="copyPhone()">Copy</button>
         </div>
 
-        <!-- Instagram Link Item -->
         <div class="contact-item">
             <div class="contact-info">
                 <span>&#128248;</span>
                 <span>https://www.instagram.com/framesof.mj</span>
             </div>
-            <!-- Update the href link with your Instagram profile URL -->
-            <a href="https://instagram.com" target="_blank" class="contact-btn">Visit</a>
+            <a href="https://www.instagram.com/framesof.mj" target="_blank" class="contact-btn">Visit</a>
         </div>
     </div>
 </div>
 
+<!-- Animated Toast Container -->
+<div class="toast" id="toast">Phone number copied to clipboard!</div>
+
+<script src="script.js"></script>
+
 <script>
+    // Modal Management
     const modal = document.getElementById('contactModal');
     const openBtn = document.getElementById('openContactModal');
     const closeBtn = document.getElementById('closeContactModal');
 
-    // Open Modal
     openBtn.addEventListener('click', () => {
         modal.classList.add('active');
+        closeBtn.focus();
     });
 
-    // Close Modal on Close Button Click
     closeBtn.addEventListener('click', () => {
         modal.classList.remove('active');
+        openBtn.focus();
     });
 
-    // Close Modal on Outside Click
     modal.addEventListener('click', (e) => {
         if (e.target === modal) {
             modal.classList.remove('active');
         }
     });
 
-    // Close Modal on Escape Key
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && modal.classList.contains('active')) {
             modal.classList.remove('active');
         }
     });
 
-    // Copy Phone Number Function
+    // Toast Notification
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.innerText = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // Clipboard Copy with Fallback
     function copyPhone() {
         const phone = document.getElementById('phoneNumber').innerText;
-        navigator.clipboard.writeText(phone).then(() => {
-            alert('Phone number copied to clipboard!');
-        }).catch(err => {
-            console.error('Failed to copy: ', err);
-        });
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(phone).then(() => {
+                showToast('Phone number copied to clipboard!');
+            }).catch(() => {
+                fallbackCopy(phone);
+            });
+        } else {
+            fallbackCopy(phone);
+        }
     }
+
+    function fallbackCopy(text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-9999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+            document.execCommand('copy');
+            showToast('Phone number copied to clipboard!');
+        } catch (err) {
+            showToast('Failed to copy. Please copy manually.');
+        }
+        document.body.removeChild(textArea);
+    }
+
+    // Download Simulator Feedback
+    function handleDownload(btn) {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = 'Downloading...';
+        btn.style.pointerEvents = 'none';
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.style.pointerEvents = 'auto';
+            showToast('Download started!');
+        }, 1200);
+    }
+
+    // Custom Cursor Pointer
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('follower');
+
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = `${e.clientX}px`;
+        cursor.style.top = `${e.clientY}px`;
+        follower.style.left = `${e.clientX}px`;
+        follower.style.top = `${e.clientY}px`;
+    });
+
+    document.addEventListener('mouseover', (e) => {
+        if (e.target.closest('a, button, input, select, .fav-btn, .photo-card')) {
+            document.body.classList.add('cursor-hover');
+        }
+    });
+
+    document.addEventListener('mouseout', (e) => {
+        if (e.target.closest('a, button, input, select, .fav-btn, .photo-card')) {
+            document.body.classList.remove('cursor-hover');
+        }
+    });
+
+    // Theme Switcher
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        const isLight = document.body.classList.contains('light-theme');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        
+        const themeBtn = document.getElementById('themeToggleBtn');
+        if (themeBtn) {
+            themeBtn.innerHTML = isLight ? '&#9790; Dark Mode' : '&#9728; Light Mode';
+        }
+    }
+
+    // Restore Theme Preference
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('theme');
+        const themeBtn = document.getElementById('themeToggleBtn');
+        
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-theme');
+            if (themeBtn) themeBtn.innerHTML = '&#9790; Dark Mode';
+        } else {
+            if (themeBtn) themeBtn.innerHTML = '&#9728; Light Mode';
+        }
+    });
 </script>
 
 </body>
